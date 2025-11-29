@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  name        String
+  price       Int
+  description String
+  image       String
+  id          String    @id @default(uuid())
+  category Kategori @relation(fields: [categoriId],references: [id])
+  categoriId String
+}
+
+model user {
+  id       String    @id @default(uuid())
+  name     String
+  email    String @unique
+  password String
+  role     Role @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+}
+enum Role {
+  ADMIN 
+  CUSTOMER
+}
+
+model Post {
+  id        String      @id @default(uuid())
+  title     String
+  content   String
+  createdAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+  
+}
+model Kategori{
+  id String @id @default(uuid())
+  name String @unique
+  createdAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+  products Product[]
+
+}
